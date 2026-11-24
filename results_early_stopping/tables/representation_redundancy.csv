@@ -1,0 +1,3 @@
+Pair,N_Folds,CKA_Mean,CKA_Std,PCC_Abs_Mean,PCC_Abs_Std,MI_Mean,MI_Std
+A: 1D_CNN vs 2D_Mel (separate models),10,0.5612,0.0489,0.1825,0.0088,0.2152,0.0553
+B: Fusion E_1D vs E_2D (branches),10,0.5055,0.0808,0.1792,0.0107,0.2324,0.0707

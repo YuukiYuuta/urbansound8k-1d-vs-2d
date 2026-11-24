@@ -1,0 +1,9 @@
+data/
+checkpoints/
+.venv/
+__pycache__/
+*.pth
+*.wav
+*.npy
+*.tar.gz
+*.log

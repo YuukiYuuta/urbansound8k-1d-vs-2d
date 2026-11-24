@@ -1,0 +1,11 @@
+,air_conditioner,car_horn,children_playing,dog_bark,drilling,engine_idling,gun_shot,jackhammer,siren,street_music
+air_conditioner,385,4,71,76,92,149,0,30,42,151
+car_horn,1,377,11,4,7,4,3,4,1,17
+children_playing,26,0,791,31,19,15,1,2,35,80
+dog_bark,26,10,58,848,10,2,2,3,21,20
+drilling,20,5,4,20,813,34,5,57,22,20
+engine_idling,98,5,36,38,61,642,2,62,26,30
+gun_shot,6,3,0,5,12,0,348,0,0,0
+jackhammer,80,2,0,0,178,52,12,597,29,50
+siren,10,7,25,40,15,26,0,7,777,22
+street_music,23,5,51,15,12,8,0,11,18,857

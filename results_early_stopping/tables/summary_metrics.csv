@@ -1,0 +1,5 @@
+Model,Input_Type,N_Folds,Params_M,MACs_G,Accuracy_Mean,Accuracy_Std,Macro_F1_Mean,Macro_F1_Std,Silhouette_Mean,Silhouette_Std,Laplacian_Mean,Laplacian_Std,Silhouette_tSNE,Laplacian_tSNE
+1D_CNN,Raw waveform,10,0.3641,0.1803,0.6404,0.0594,0.6503,0.0574,0.149,0.0418,0.223,0.0281,0.153,0.2233
+2D_Mel,Log-Mel spectrogram,10,1.0131,0.2828,0.7253,0.0474,0.7337,0.0493,0.3052,0.054,0.1439,0.0225,0.3588,0.1223
+Fusion_1D2D,Waveform + Log-Mel,10,1.4116,0.4632,0.7136,0.0596,0.7243,0.0544,0.3241,0.0614,0.147,0.0237,0.3293,0.138
+LateFusion_1D_2D,Waveform + Log-Mel,10,1.3772,0.4632,0.7375,0.0534,0.7446,0.0515,,,,,,

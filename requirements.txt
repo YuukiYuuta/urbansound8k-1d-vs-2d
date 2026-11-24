@@ -1,0 +1,18 @@
+# Python 3.14. Install PyTorch separately with CUDA support first (RTX 50xx needs CUDA >= 12.8):
+#   pip install torch --index-url https://download.pytorch.org/whl/cu130
+# torchaudio is NOT used: it has no builds for torch >= 2.12. Resampling uses soxr, Log-Mel uses torch.stft.
+torch==2.14.1
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.6
+scikit-learn==1.9.1
+soundfile==0.14.0
+soxr==1.1.0
+librosa==1.0.0
+soundata==1.0.1
+pyts==0.14.1
+thop
+torchinfo
+matplotlib==3.11.2
+pyyaml==6.0.3
+tqdm==4.70.1

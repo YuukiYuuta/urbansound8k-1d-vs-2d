@@ -1,0 +1,85 @@
+# Experiment configuration: every fixed parameter of the study.
+
+paths:
+  dataset_root: data/UrbanSound8K          # contains audio/fold*/ and metadata/UrbanSound8K.csv
+  cache_dir: data/cache
+  checkpoints_dir: checkpoints
+  tables_dir: results/tables
+  figures_dir: results/figures
+
+classes: [air_conditioner, car_horn, children_playing, dog_bark, drilling,
+          engine_idling, gun_shot, jackhammer, siren, street_music]
+
+audio:
+  sr: 22050
+  duration_s: 4.0
+  n_samples: 88200
+  pad_mode: zero_right            # shorter clips: zero-pad on the right
+  crop_mode: center               # longer clips: center crop
+  resampler: soxr_hq
+
+logmel:
+  n_fft: 1024
+  win_length: 1024
+  hop_length: 330
+  window: hamming
+  n_mels: 64
+  f_min: 0.0
+  f_max: 11025.0
+  power: 2.0
+  center: true
+  pad_mode: reflect
+  log_eps: 1.0e-6
+  mel_scale: slaney               # librosa.filters.mel defaults (htk=False, norm='slaney')
+
+gafmtf:
+  frame_length: 1024
+  hop_length: 330
+  log_eps: 1.0e-6
+  paa_size: 128
+  mtf_n_bins: 8
+  mtf_strategy: quantile
+
+normalization:
+  eps: 1.0e-8
+
+augmentation:
+  max_shift_s: 0.5
+  gain_db: 6.0
+
+model:
+  embedding_dim: 128
+  channels: [32, 64, 128, 256, 256]
+  dropout: 0.3
+  conv1d_first: {kernel: 80, stride: 4, padding: 38}
+  pool1d: 4
+  pool2d: 2
+  fusion_aux_weight: 0.5
+
+training:
+  seed: 42
+  folds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  batch_size: 64
+  max_epochs: 60
+  warmup_epochs: 3
+  lr: 1.0e-3
+  weight_decay: 1.0e-2
+  early_stopping_patience: null   # Disabled: train for the full cosine schedule.
+  checkpoint: last                # Final model after the full cosine schedule; val fold is for monitoring.
+  amp_dtype: bfloat16
+  cudnn_benchmark: true
+  eval_batch_size: 256
+
+evaluation:
+  tsne: {perplexity: 30, random_state: 42, init: pca, fold: 10}
+  knn_k: 10
+  mi_pca_components: 16
+  mi_n_neighbors: 3
+  interpret_fold: 10
+
+figures:
+  dpi: 300
+  width_single_mm: 85
+  width_double_mm: 180
+  font_size: 9
+  palette: tab10
